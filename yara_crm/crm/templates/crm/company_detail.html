@@ -1,0 +1,29 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}{{ company.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ company.name }}</h1>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">اطلاعات شرکت</h5>
+            <p><strong>نام شرکت:</strong> {{ company.name }}</p>
+            <p><strong>آدرس:</strong> {{ company.address }}</p>
+            <p><strong>تلفن:</strong> {{ company.phone }}</p>
+            <p><strong>مدیر عامل:</strong> {{ company.ceo }}</p>
+            <p><strong>مسئول:</strong> {{ company.responsible_person }}</p>
+            <p><strong>نوع فعالیت:</strong> {{ company.get_activity_type_display }}</p>
+            {% if company.activity_type == 'OTHER' %}
+                <p><strong>نوع فعالیت (سایر):</strong> {{ company.activity_type_other }}</p>
+            {% endif %}
+            <p><strong>ایمیل:</strong> {{ company.email }}</p>
+            <p><strong>وب‌سایت:</strong> <a href="{{ company.website }}" target="_blank">{{ company.website }}</a></p>
+            <p><strong>توضیحات:</strong> {{ company.description }}</p>
+            <p><strong>وضعیت:</strong> {{ company.get_status_display }}</p>
+            <p><strong>پیشرفت:</strong> {{ company.progress }}</p>
+        </div>
+    </div>
+    <a href="{% url 'crm:company-list' %}" class="btn btn-secondary mt-3">بازگشت به لیست</a>
+    <a href="{% url 'crm:company-update' company.pk %}" class="btn btn-info mt-3">ویرایش</a>
+    <a href="{% url 'crm:company-delete' company.pk %}" class="btn btn-danger mt-3">حذف</a>
+{% endblock %}

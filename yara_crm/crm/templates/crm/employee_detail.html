@@ -1,0 +1,46 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}{{ employee.full_name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ employee.full_name }}</h1>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">اطلاعات کارمند</h5>
+            <p><strong>نام و نام خانوادگی:</strong> {{ employee.full_name }}</p>
+            <p><strong>کد ملی:</strong> {{ employee.national_id }}</p>
+            <p><strong>تاریخ تولد:</strong> {{ employee.birth_date }}</p>
+            <p><strong>شماره تماس:</strong> {{ employee.phone }}</p>
+            <p><strong>ایمیل:</strong> {{ employee.email }}</p>
+            <p><strong>آدرس:</strong> {{ employee.address }}</p>
+            <p><strong>سمت:</strong> {{ employee.position }}</p>
+            <p><strong>امتیاز:</strong> {{ employee.rating }}</p>
+            <p><strong>وضعیت همکاری:</strong> {{ employee.get_collaboration_status_display }}</p>
+            <p><strong>محل همکاری:</strong>
+                {% if employee.collaboration_place_project %}
+                    <a href="{% url 'crm:project-detail' employee.collaboration_place_project.pk %}">{{ employee.collaboration_place_project.title }}</a>
+                {% elif employee.collaboration_place_other %}
+                    {{ employee.collaboration_place_other }}
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+            <p><strong>توضیحات:</strong> {{ employee.description }}</p>
+            {% if employee.resume %}
+                <p><strong>رزومه:</strong> <a href="{{ employee.resume.url }}" target="_blank">دانلود رزومه</a></p>
+            {% endif %}
+
+            <h6 class="mt-4">پروژه‌های مرتبط:</h6>
+            <ul>
+                {% for project in employee.projects.all %}
+                    <li><a href="{% url 'crm:project-detail' project.pk %}">{{ project.title }}</a></li>
+                {% empty %}
+                    <li>این کارمند در هیچ پروژه‌ای عضو نیست.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <a href="{% url 'crm:employee-list' %}" class="btn btn-secondary mt-3">بازگشت به لیست</a>
+    <a href="{% url 'crm:employee-update' employee.pk %}" class="btn btn-info mt-3">ویرایش</a>
+    <a href="{% url 'crm:employee-delete' employee.pk %}" class="btn btn-danger mt-3">حذف</a>
+{% endblock %}

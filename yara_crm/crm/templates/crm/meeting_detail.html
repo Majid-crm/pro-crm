@@ -1,0 +1,36 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}جزئیات جلسه{% endblock %}
+
+{% block content %}
+    <h1>{{ meeting.subject }}</h1>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">اطلاعات جلسه</h5>
+            <p><strong>موضوع:</strong> {{ meeting.subject }}</p>
+            <p><strong>تاریخ و ساعت:</strong> {{ meeting.date_time }}</p>
+            <p><strong>مربوط به:</strong>
+                {% if meeting.content_object %}
+                    <a href="{{ meeting.content_object.get_absolute_url }}">{{ meeting.content_object }}</a>
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+
+            <h6 class="mt-4">شرکت‌کنندگان:</h6>
+            <ul>
+                {% for employee in meeting.participants.all %}
+                    <li><a href="{{ employee.get_absolute_url }}">{{ employee.full_name }}</a></li>
+                {% empty %}
+                    <li>هیچ شرکت‌کننده‌ای ثبت نشده است.</li>
+                {% endfor %}
+            </ul>
+
+            <h6 class="mt-4">صورتجلسه:</h6>
+            <div>{{ meeting.minutes|linebreaksbr }}</div>
+        </div>
+    </div>
+    <a href="{% url 'crm:meeting-list' %}" class="btn btn-secondary mt-3">بازگشت به لیست</a>
+    <a href="{% url 'crm:meeting-update' meeting.pk %}" class="btn btn-info mt-3">ویرایش</a>
+    <a href="{% url 'crm:meeting-delete' meeting.pk %}" class="btn btn-danger mt-3">حذف</a>
+{% endblock %}

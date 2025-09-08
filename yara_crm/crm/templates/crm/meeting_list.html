@@ -1,0 +1,41 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}لیست جلسات{% endblock %}
+
+{% block content %}
+    <h1>لیست جلسات</h1>
+    <a href="{% url 'crm:meeting-create' %}" class="btn btn-primary mb-3">افزودن جلسه جدید</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>موضوع جلسه</th>
+                <th>تاریخ و ساعت</th>
+                <th>مربوط به</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for meeting in meetings %}
+                <tr>
+                    <td><a href="{% url 'crm:meeting-detail' meeting.pk %}">{{ meeting.subject }}</a></td>
+                    <td>{{ meeting.date_time }}</td>
+                    <td>
+                        {% if meeting.content_object %}
+                            <a href="{{ meeting.content_object.get_absolute_url }}">{{ meeting.content_object }}</a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'crm:meeting-update' meeting.pk %}" class="btn btn-sm btn-info">ویرایش</a>
+                        <a href="{% url 'crm:meeting-delete' meeting.pk %}" class="btn btn-sm btn-danger">حذف</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">هیچ جلسه‌ای یافت نشد.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

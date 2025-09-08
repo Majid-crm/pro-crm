@@ -1,0 +1,33 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}جزئیات وظیفه{% endblock %}
+
+{% block content %}
+    <h1>{{ task.title }}</h1>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">اطلاعات وظیفه</h5>
+            <p><strong>عنوان:</strong> {{ task.title }}</p>
+            <p><strong>توضیحات:</strong> {{ task.description|linebreaksbr }}</p>
+            <p><strong>وضعیت:</strong> {{ task.get_status_display }}</p>
+            <p><strong>تاریخ سررسید:</strong> {{ task.due_date|default:"-" }}</p>
+            <p><strong>اختصاص به:</strong>
+                {% if task.assigned_to %}
+                    <a href="{{ task.assigned_to.get_absolute_url }}">{{ task.assigned_to.full_name }}</a>
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+            <p><strong>مربوط به:</strong>
+                {% if task.content_object %}
+                    <a href="{{ task.content_object.get_absolute_url }}">{{ task.content_object }}</a>
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    <a href="{% url 'crm:task-list' %}" class="btn btn-secondary mt-3">بازگشت به لیست</a>
+    <a href="{% url 'crm:task-update' task.pk %}" class="btn btn-info mt-3">ویرایش</a>
+    <a href="{% url 'crm:task-delete' task.pk %}" class="btn btn-danger mt-3">حذف</a>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}لیست کارمندان{% endblock %}
+
+{% block content %}
+    <h1>لیست کارمندان</h1>
+    <a href="{% url 'crm:employee-create' %}" class="btn btn-primary mb-3">افزودن کارمند جدید</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>نام و نام خانوادگی</th>
+                <th>سمت</th>
+                <th>ایمیل</th>
+                <th>وضعیت همکاری</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+                <tr>
+                    <td><a href="{% url 'crm:employee-detail' employee.pk %}">{{ employee.full_name }}</a></td>
+                    <td>{{ employee.position }}</td>
+                    <td>{{ employee.email }}</td>
+                    <td>{{ employee.get_collaboration_status_display }}</td>
+                    <td>
+                        <a href="{% url 'crm:employee-update' employee.pk %}" class="btn btn-sm btn-info">ویرایش</a>
+                        <a href="{% url 'crm:employee-delete' employee.pk %}" class="btn btn-sm btn-danger">حذف</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">هیچ کارمندی یافت نشد.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

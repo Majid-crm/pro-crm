@@ -1,0 +1,37 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}لیست شرکت‌ها{% endblock %}
+
+{% block content %}
+    <h1>لیست شرکت‌ها</h1>
+    <a href="{% url 'crm:company-create' %}" class="btn btn-primary mb-3">افزودن شرکت جدید</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>نام شرکت</th>
+                <th>مدیر عامل</th>
+                <th>نوع فعالیت</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+                <tr>
+                    <td><a href="{% url 'crm:company-detail' company.pk %}">{{ company.name }}</a></td>
+                    <td>{{ company.ceo }}</td>
+                    <td>{{ company.get_activity_type_display }}</td>
+                    <td>{{ company.get_status_display }}</td>
+                    <td>
+                        <a href="{% url 'crm:company-update' company.pk %}" class="btn btn-sm btn-info">ویرایش</a>
+                        <a href="{% url 'crm:company-delete' company.pk %}" class="btn btn-sm btn-danger">حذف</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">هیچ شرکتی یافت نشد.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

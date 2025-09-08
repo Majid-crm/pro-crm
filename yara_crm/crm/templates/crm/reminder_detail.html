@@ -1,0 +1,28 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}جزئیات یادآوری{% endblock %}
+
+{% block content %}
+    <h1>{{ reminder.title }}</h1>
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">اطلاعات یادآوری</h5>
+            <p><strong>عنوان:</strong> {{ reminder.title }}</p>
+            <p><strong>توضیحات:</strong> {{ reminder.description|linebreaksbr }}</p>
+            <p><strong>تاریخ و ساعت:</strong> {{ reminder.reminder_date }}</p>
+            <p><strong>تکرار:</strong> {{ reminder.get_repeat_display }}</p>
+            <p><strong>مربوط به:</strong>
+                {% if reminder.content_object %}
+                    <a href="{{ reminder.content_object.get_absolute_url }}">{{ reminder.content_object }}</a>
+                {% elif reminder.related_to_other %}
+                    {{ reminder.related_to_other }}
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+        </div>
+    </div>
+    <a href="{% url 'crm:reminder-list' %}" class="btn btn-secondary mt-3">بازگشت به لیست</a>
+    <a href="{% url 'crm:reminder-update' reminder.pk %}" class="btn btn-info mt-3">ویرایش</a>
+    <a href="{% url 'crm:reminder-delete' reminder.pk %}" class="btn btn-danger mt-3">حذف</a>
+{% endblock %}

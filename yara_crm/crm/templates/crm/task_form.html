@@ -1,0 +1,14 @@
+{% extends 'crm/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if object %}ویرایش وظیفه{% else %}افزودن وظیفه{% endif %}{% endblock %}
+
+{% block content %}
+    <h1>{% if object %}ویرایش وظیفه: {{ object.title }}{% else %}افزودن وظیفه جدید{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary">{% if object %}ذخیره تغییرات{% else %}افزودن{% endif %}</button>
+        <a href="{% if object %}{% url 'crm:task-detail' object.pk %}{% else %}{% url 'crm:task-list' %}{% endif %}" class="btn btn-secondary">انصراف</a>
+    </form>
+{% endblock %}

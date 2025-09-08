@@ -1,0 +1,14 @@
+{% extends 'crm/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{% if object %}ویرایش شرکت{% else %}افزودن شرکت{% endif %}{% endblock %}
+
+{% block content %}
+    <h1>{% if object %}ویرایش شرکت: {{ object.name }}{% else %}افزودن شرکت جدید{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-primary">{% if object %}ذخیره تغییرات{% else %}افزودن{% endif %}</button>
+        <a href="{% if object %}{% url 'crm:company-detail' object.pk %}{% else %}{% url 'crm:company-list' %}{% endif %}" class="btn btn-secondary">انصراف</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'crm/base.html' %}
+
+{% block title %}لیست یادآوری‌ها{% endblock %}
+
+{% block content %}
+    <h1>یادآوری‌های شما</h1>
+    <a href="{% url 'crm:reminder-create' %}" class="btn btn-primary mb-3">افزودن یادآوری جدید</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>عنوان</th>
+                <th>تاریخ و ساعت</th>
+                <th>مربوط به</th>
+                <th>تکرار</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reminder in reminders %}
+                <tr>
+                    <td><a href="{% url 'crm:reminder-detail' reminder.pk %}">{{ reminder.title }}</a></td>
+                    <td>{{ reminder.reminder_date }}</td>
+                    <td>
+                        {% if reminder.content_object %}
+                            {{ reminder.content_object }}
+                        {% elif reminder.related_to_other %}
+                            {{ reminder.related_to_other }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ reminder.get_repeat_display }}</td>
+                    <td>
+                        <a href="{% url 'crm:reminder-update' reminder.pk %}" class="btn btn-sm btn-info">ویرایش</a>
+                        <a href="{% url 'crm:reminder-delete' reminder.pk %}" class="btn btn-sm btn-danger">حذف</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">هیچ یادآوری فعالی ندارید.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

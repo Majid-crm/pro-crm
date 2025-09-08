@@ -1,0 +1,76 @@
+from django.urls import path
+from .views import (
+    CompanyListView,
+    CompanyDetailView,
+    CompanyCreateView,
+    CompanyUpdateView,
+    CompanyDeleteView,
+    ProjectListView,
+    ProjectDetailView,
+    ProjectCreateView,
+    ProjectUpdateView,
+    ProjectDeleteView,
+    EmployeeListView,
+    EmployeeDetailView,
+    EmployeeCreateView,
+    EmployeeUpdateView,
+    EmployeeDeleteView,
+    ReminderListView,
+    ReminderDetailView,
+    ReminderCreateView,
+    ReminderUpdateView,
+    ReminderDeleteView,
+    advanced_search,
+    MeetingListView,
+    MeetingDetailView,
+    MeetingCreateView,
+    MeetingUpdateView,
+    MeetingDeleteView,
+    TaskListView,
+    TaskDetailView,
+    TaskCreateView,
+    TaskUpdateView,
+    TaskDeleteView,
+)
+
+app_name = 'crm'
+
+urlpatterns = [
+    path('', CompanyListView.as_view(), name='company-list'),
+    path('company/<int:pk>/', CompanyDetailView.as_view(), name='company-detail'),
+    path('company/add/', CompanyCreateView.as_view(), name='company-create'),
+    path('company/<int:pk>/edit/', CompanyUpdateView.as_view(), name='company-update'),
+    path('company/<int:pk>/delete/', CompanyDeleteView.as_view(), name='company-delete'),
+
+    path('projects/', ProjectListView.as_view(), name='project-list'),
+    path('project/<int:pk>/', ProjectDetailView.as_view(), name='project-detail'),
+    path('project/add/', ProjectCreateView.as_view(), name='project-create'),
+    path('project/<int:pk>/edit/', ProjectUpdateView.as_view(), name='project-update'),
+    path('project/<int:pk>/delete/', ProjectDeleteView.as_view(), name='project-delete'),
+
+    path('employees/', EmployeeListView.as_view(), name='employee-list'),
+    path('employee/<int:pk>/', EmployeeDetailView.as_view(), name='employee-detail'),
+    path('employee/add/', EmployeeCreateView.as_view(), name='employee-create'),
+    path('employee/<int:pk>/edit/', EmployeeUpdateView.as_view(), name='employee-update'),
+    path('employee/<int:pk>/delete/', EmployeeDeleteView.as_view(), name='employee-delete'),
+
+    path('reminders/', ReminderListView.as_view(), name='reminder-list'),
+    path('reminder/<int:pk>/', ReminderDetailView.as_view(), name='reminder-detail'),
+    path('reminder/add/', ReminderCreateView.as_view(), name='reminder-create'),
+    path('reminder/<int:pk>/edit/', ReminderUpdateView.as_view(), name='reminder-update'),
+    path('reminder/<int:pk>/delete/', ReminderDeleteView.as_view(), name='reminder-delete'),
+
+    path('search/', advanced_search, name='advanced-search'),
+
+    path('meetings/', MeetingListView.as_view(), name='meeting-list'),
+    path('meeting/<int:pk>/', MeetingDetailView.as_view(), name='meeting-detail'),
+    path('meeting/add/', MeetingCreateView.as_view(), name='meeting-create'),
+    path('meeting/<int:pk>/edit/', MeetingUpdateView.as_view(), name='meeting-update'),
+    path('meeting/<int:pk>/delete/', MeetingDeleteView.as_view(), name='meeting-delete'),
+
+    path('tasks/', TaskListView.as_view(), name='task-list'),
+    path('task/<int:pk>/', TaskDetailView.as_view(), name='task-detail'),
+    path('task/add/', TaskCreateView.as_view(), name='task-create'),
+    path('task/<int:pk>/edit/', TaskUpdateView.as_view(), name='task-update'),
+    path('task/<int:pk>/delete/', TaskDeleteView.as_view(), name='task-delete'),
+]

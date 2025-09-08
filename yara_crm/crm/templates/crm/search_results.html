@@ -1,0 +1,89 @@
+{% extends 'crm/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}نتایج جستجوی پیشرفته{% endblock %}
+
+{% block content %}
+    <h1>جستجوی پیشرفته</h1>
+
+    <form method="get" class="mb-4">
+        <div class="accordion" id="searchAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        فیلتر شرکت‌ها
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#searchAccordion">
+                    <div class="accordion-body">
+                        {{ company_filter.form|crispy }}
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        فیلتر پروژه‌ها
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#searchAccordion">
+                    <div class="accordion-body">
+                        {{ project_filter.form|crispy }}
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        فیلتر کارمندان
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#searchAccordion">
+                    <div class="accordion-body">
+                        {{ employee_filter.form|crispy }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">جستجو</button>
+    </form>
+
+    <hr>
+
+    <h2>نتایج</h2>
+
+    <div class="results mt-4">
+        <h3>شرکت‌ها</h3>
+        {% if company_filter.qs %}
+            <ul>
+            {% for company in company_filter.qs %}
+                <li><a href="{{ company.get_absolute_url }}">{{ company.name }}</a> ({{ company.get_status_display }})</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>هیچ شرکتی با این مشخصات یافت نشد.</p>
+        {% endif %}
+
+        <h3 class="mt-4">پروژه‌ها</h3>
+        {% if project_filter.qs %}
+            <ul>
+            {% for project in project_filter.qs %}
+                <li><a href="{{ project.get_absolute_url }}">{{ project.title }}</a> ({{ project.company.name }})</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>هیچ پروژه‌ای با این مشخصات یافت نشد.</p>
+        {% endif %}
+
+        <h3 class="mt-4">کارمندان</h3>
+        {% if employee_filter.qs %}
+            <ul>
+            {% for employee in employee_filter.qs %}
+                <li><a href="{{ employee.get_absolute_url }}">{{ employee.full_name }}</a> ({{ employee.position }})</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>هیچ کارمندی با این مشخصات یافت نشد.</p>
+        {% endif %}
+    </div>
+{% endblock %}
